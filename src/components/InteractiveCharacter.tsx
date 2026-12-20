@@ -212,8 +212,15 @@ export const InteractiveCharacter: React.FC<InteractiveCharacterProps> = ({
       }
     };
 
+    let resizeRafId: number | null = null;
     const resizeObserver = new ResizeObserver(() => {
-      updateCanvasDimensions();
+      if (resizeRafId !== null) {
+        cancelAnimationFrame(resizeRafId);
+      }
+      resizeRafId = requestAnimationFrame(() => {
+        resizeRafId = null;
+        updateCanvasDimensions();
+      });
     });
 
     if (containerRef.current) {
@@ -396,6 +403,10 @@ export const InteractiveCharacter: React.FC<InteractiveCharacterProps> = ({
     return () => {
       requestRenderRef.current = null;
       cancelAnimationFrame(animFrameIdRef.current);
+      if (resizeRafId !== null) {
+        cancelAnimationFrame(resizeRafId);
+        resizeRafId = null;
+      }
       resizeObserver.disconnect();
       window.removeEventListener('resize', onWindowResize);
       window.removeEventListener('pointermove', onGlobalPointerMove);

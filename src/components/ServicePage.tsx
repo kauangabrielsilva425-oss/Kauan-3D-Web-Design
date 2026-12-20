@@ -195,7 +195,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({
         </motion.button>
 
         <span className="font-mono text-xs uppercase tracking-[0.25em] text-zinc-400 hidden sm:inline-block">
-          KAUAN GABRIEL // {t('sp.badge_specialty')} 0{current.id} DE 04
+          KAUAN GABRIEL // {t('sp.badge_specialty')} 0{current.id} {language === 'EN' ? 'OF' : 'DE'} 04
         </span>
 
         <div className="flex items-center">

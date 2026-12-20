@@ -75,7 +75,7 @@ export const LanguageSelector: React.FC = () => {
               className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl apple-glass-pill flex items-center justify-center text-white font-medium text-xs sm:text-sm tracking-wider hover:border-[#38BDF8]/40 cursor-pointer shadow-lg"
               title={`Idioma atual: ${language}. Clique para alterar.`}
               aria-expanded={isOpen}
-              aria-label="Selecionar idioma"
+              aria-label={language === 'EN' ? 'Select language' : language === 'ES' ? 'Seleccionar idioma' : 'Selecionar idioma'}
             >
               <span>{language}</span>
             </motion.button>

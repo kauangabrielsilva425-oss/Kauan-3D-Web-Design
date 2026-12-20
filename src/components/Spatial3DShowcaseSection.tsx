@@ -169,8 +169,8 @@ export const Spatial3DShowcaseSection: React.FC<Spatial3DShowcaseProps> = ({
         });
       },
       undefined,
-      (err) => {
-        console.error('Failed to load /models/chair.glb:', err);
+      () => {
+        // Graceful silent fallback if GLB fails to load
       }
     );
 

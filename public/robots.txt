@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kauan.design/sitemap.xml
+Sitemap: https://kauan-design.vercel.app/sitemap.xml

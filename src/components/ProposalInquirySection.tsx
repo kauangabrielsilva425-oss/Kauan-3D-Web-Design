@@ -24,14 +24,14 @@ export const ProposalInquirySection: React.FC<ProposalInquirySectionProps> = ({ 
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [projectDetails, setProjectDetails] = useState('');
-  const [selectedServices, setSelectedServices] = useState<string[]>(['Desenvolvimento Web']);
+  const [selectedServices, setSelectedServices] = useState<string[]>(['web-dev']);
   const [submitted, setSubmitted] = useState(false);
 
-  const toggleService = (serviceName: string) => {
+  const toggleService = (serviceId: string) => {
     setSelectedServices((prev) =>
-      prev.includes(serviceName)
-        ? prev.filter((s) => s !== serviceName)
-        : [...prev, serviceName]
+      prev.includes(serviceId)
+        ? prev.filter((s) => s !== serviceId)
+        : [...prev, serviceId]
     );
   };
 
@@ -47,10 +47,18 @@ export const ProposalInquirySection: React.FC<ProposalInquirySectionProps> = ({ 
     }
   };
 
+  const getSelectedServiceLabels = () =>
+    selectedServices
+      .map((id) => {
+        const opt = SERVICE_OPTIONS.find((item) => item.id === id);
+        return opt ? getLocalizedServiceName(opt) : id;
+      });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const servicesList = selectedServices.length > 0 ? selectedServices.join(', ') : 'Geral';
+    const labels = getSelectedServiceLabels();
+    const servicesList = labels.length > 0 ? labels.join(', ') : 'Geral';
     const subject = encodeURIComponent(`[Solicitação de Orçamento] ${name} - ${servicesList}`);
     const body = encodeURIComponent(
       `Olá Kauan,\n\n` +
@@ -72,7 +80,8 @@ export const ProposalInquirySection: React.FC<ProposalInquirySectionProps> = ({ 
   };
 
   const handleWhatsAppDirect = () => {
-    const servicesList = selectedServices.length > 0 ? selectedServices.join(', ') : 'Projetos Digitais';
+    const labels = getSelectedServiceLabels();
+    const servicesList = labels.length > 0 ? labels.join(', ') : 'Projetos Digitais';
     const text = encodeURIComponent(
       `Olá Kauan! Meu nome é ${name || 'um cliente'}.\n` +
       `Tenho interesse em: ${servicesList}.\n` +
@@ -86,7 +95,7 @@ export const ProposalInquirySection: React.FC<ProposalInquirySectionProps> = ({ 
     setEmail('');
     setPhone('');
     setProjectDetails('');
-    setSelectedServices(['Desenvolvimento Web']);
+    setSelectedServices(['web-dev']);
     setSubmitted(false);
   };
 
@@ -244,13 +253,16 @@ export const ProposalInquirySection: React.FC<ProposalInquirySectionProps> = ({ 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-6">
                       {SERVICE_OPTIONS.map((opt) => {
                         const label = getLocalizedServiceName(opt);
-                        const isSelected = selectedServices.includes(label);
+                        const isSelected = selectedServices.includes(opt.id);
 
                         return (
-                          <div
+                          <button
                             key={opt.id}
-                            onClick={() => toggleService(label)}
-                            className="flex items-center gap-3 cursor-pointer group select-none py-0.5"
+                            type="button"
+                            role="checkbox"
+                            aria-checked={isSelected}
+                            onClick={() => toggleService(opt.id)}
+                            className="flex items-center gap-3 cursor-pointer group select-none py-0.5 text-left bg-transparent border-0 p-0"
                           >
                             {/* Circular Radio/Checkbox Button */}
                             <div
@@ -274,7 +286,7 @@ export const ProposalInquirySection: React.FC<ProposalInquirySectionProps> = ({ 
                             >
                               {label}
                             </span>
-                          </div>
+                          </button>
                         );
                       })}
                     </div>
